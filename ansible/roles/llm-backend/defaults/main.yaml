@@ -24,6 +24,7 @@ llm_backend_package_manifest:
     - python-yaml
     - git
     - cmake
+    - xrt
   aur:
     - zluda
     - llama.cpp-hip
@@ -57,6 +58,8 @@ llm_backend_llama_cpp_cmake_args:
   - -DAMDGPU_TARGETS=gfx1151
   - -DBUILD_SHARED_LIBS=OFF
   - -DCMAKE_BUILD_TYPE=Release
+  - -DLLAMA_BUILD_UI=OFF
+  - -DLLAMA_USE_PREBUILT_UI=OFF
 
 llm_backend_llama_swap_default_env:
   - 'HSA_OVERRIDE_GFX_VERSION=11.5.1'
@@ -66,7 +69,7 @@ llm_backend_llama_swap_default_env:
 
 gufo_models: []
 llm_backend_gufo_repo: https://github.com/gufo-org/gufo
-llm_backend_gufo_version: v0.8.0
+llm_backend_gufo_version: v0.40.0
 llm_backend_gufo_dir: /opt/gufo
 llm_backend_gufo_prefix: /opt/gufo/install
 llm_backend_gufo_build_jobs: 4
@@ -88,6 +91,8 @@ llm_backend_gufo_packages:
   - libpng
   - libjpeg-turbo
   - libwebp
+  - libsndfile
+  - libsoxr
   - ffmpeg
 llm_backend_gufo_stamp_packages:
   - gcc15

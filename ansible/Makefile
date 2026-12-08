@@ -40,6 +40,9 @@ all01p:
 llm01p:
 	ansible-playbook -i ./hosts/site01-private.yaml ./services/llm.yaml --vault-password-file ~/ansible/.vault_pass
 
+chamber01p:
+	ansible-playbook -i ./hosts/site01-private.yaml ./services/openchamber.yaml --vault-password-file ~/ansible/.vault_pass
+
 all02p:
 	ansible-playbook -i ./hosts/site02-private.yaml ./services/all.yaml --vault-password-file ~/ansible/.vault_pass
 

@@ -2,6 +2,7 @@
 whisper_packages:
   - whisper-cpp
   - ggml-hip
+  - ggml
   - ffmpeg
 whisper_user: whisper
 whisper_group: whisper

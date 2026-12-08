@@ -27,7 +27,6 @@ llm_backend_package_manifest:
     - xrt
   aur:
     - zluda
-    - llama.cpp-hip
     - llama-swap
     - python-primp
     - python-duckduckgo-search
@@ -35,7 +34,7 @@ llm_backend_package_manifest:
     - python310
     - python311
 
-llm_backend_llama_swap_bin: /usr/bin/llama-server
+llm_backend_llama_swap_bin: /usr/local/bin/llama-server-strix-llama
 llm_backend_llama_swap_models_dir: /var/lib/models
 llm_backend_llama_swap_config_dir: /etc/llama-swap
 llm_backend_llama_swap_listen_port: 12434

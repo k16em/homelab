@@ -18,6 +18,32 @@
     group: '{{ opencode_user }}'
     mode: "0755"
 
+- name: 'prompt用ディレクトリを掘る'
+  tags:
+    - opencode
+    - opencode_config
+  become: true
+  ansible.builtin.file:
+    path: '~{{ opencode_user }}/.config/opencode/prompts'
+    state: "directory"
+    owner: '{{ opencode_user }}'
+    group: '{{ opencode_user }}'
+    mode: "0755"
+
+- name: 'agentのsystem promptを置く'
+  tags:
+    - opencode
+    - opencode_config
+  become: true
+  ansible.builtin.copy:
+    src: 'prompts/{{ item }}.md'
+    dest: '~{{ opencode_user }}/.config/opencode/prompts/{{ item }}.md'
+    owner: '{{ opencode_user }}'
+    group: '{{ opencode_user }}'
+    mode: "0644"
+  loop:
+    - build
+
 - name: 'AGENTS設定を置く'
   tags:
     - opencode

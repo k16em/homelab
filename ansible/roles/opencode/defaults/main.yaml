@@ -22,6 +22,9 @@ opencode_models:
   Qwen3.8-Flash-Next-Gufo-Q4-thinking:
     name: Qwen3.8-Flash-Next-Q4
     capabilities: '{{ opencode_model_capabilities }}'
+  Qwen4-35B-A3B-Gufo-Q8-thinking:
+    name: Qwen4-35B-A3B
+    capabilities: '{{ opencode_model_capabilities }}'
   DeepSeek-V4-Flash-Gufo-IQ2XXS-DSpark:
     name: DeepSeek-V4-Flash-IQ2XXS-DSpark
     capabilities: '{{ opencode_model_capabilities }}'

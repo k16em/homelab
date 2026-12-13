@@ -16,6 +16,9 @@ bastion01p:
 dns01:
 	ansible-playbook -i ./hosts/site01.yaml ./services/dns.yaml --vault-password-file ~/ansible/.vault_pass
 
+hermes01p:
+	ansible-playbook -i ./hosts/site01-private.yaml ./services/hermes.yaml --vault-password-file ~/ansible/.vault_pass
+
 db01p:
 	ansible-playbook -i ./hosts/site01-private.yaml ./services/database.yaml --vault-password-file ~/ansible/.vault_pass
 

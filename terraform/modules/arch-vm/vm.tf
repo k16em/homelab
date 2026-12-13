@@ -10,7 +10,7 @@ resource "proxmox_vm_qemu" "vm" {
   os_type            = "cloud-init"
   qemu_os            = "l26"
   scsihw             = "virtio-scsi-single"
-  boot               = "order=scsi0"
+  boot               = coalesce(var.boot, "order=scsi0")
   memory             = var.mem
   start_at_node_boot = true
   power_state        = "running"

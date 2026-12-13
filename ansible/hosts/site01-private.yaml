@@ -30,7 +30,7 @@ all:
                       ansible_host: 192.168.20.83
                     tk_k8s_nfs01:
                       ansible_host: 192.168.20.51
-                    tk_openchamber01:
+                    tk_openchamber_cyan:
                       ansible_host: 192.168.20.61
                     tk_hermes_cyan:
                       ansible_host: 192.168.20.62
@@ -59,7 +59,7 @@ all:
           vars:
             openchamber_host: '{{ ansible_host }}'
           hosts:
-            tk_openchamber01:
+            tk_openchamber_cyan:
 
         hermes:
           hosts:

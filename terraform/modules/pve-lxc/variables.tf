@@ -51,3 +51,14 @@ variable "nameserver" {
 variable "tags" {
   type = string
 }
+
+variable "features" {
+  type = object({
+    nesting = optional(bool, true)
+    fuse    = optional(bool, true)
+    keyctl  = optional(bool, false)
+    mknod   = optional(bool, false)
+  })
+  default  = {}
+  nullable = false
+}

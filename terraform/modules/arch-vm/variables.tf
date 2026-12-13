@@ -88,3 +88,9 @@ variable "tags" {
   type    = string
   default = null
 }
+
+variable "boot" {
+  type     = string
+  default  = "order=scsi0"
+  nullable = true
+}

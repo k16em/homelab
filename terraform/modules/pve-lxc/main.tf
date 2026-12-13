@@ -20,8 +20,10 @@ resource "proxmox_lxc" "ct" {
   unique               = false
 
   features {
-    nesting = true
-    fuse    = true
+    nesting = var.features.nesting
+    fuse    = var.features.fuse
+    keyctl  = var.features.keyctl
+    mknod   = var.features.mknod
   }
 
   rootfs {

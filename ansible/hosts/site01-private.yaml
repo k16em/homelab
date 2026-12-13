@@ -32,6 +32,10 @@ all:
                       ansible_host: 192.168.20.51
                     tk_openchamber01:
                       ansible_host: 192.168.20.61
+                    tk_hermes_cyan:
+                      ansible_host: 192.168.20.62
+                    tk_hermes_magenta:
+                      ansible_host: 192.168.20.63
         lxc:
           hosts:
             tk_bastion01:
@@ -56,6 +60,11 @@ all:
             openchamber_host: '{{ ansible_host }}'
           hosts:
             tk_openchamber01:
+
+        hermes:
+          hosts:
+            tk_hermes_cyan:
+            tk_hermes_magenta:
 
         kubernetes:
           children:

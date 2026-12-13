@@ -17,6 +17,29 @@
     shell: /usr/bin/zsh
     password_lock: true
 
+- name: 'hermesユーザ情報を取得する'
+  tags: hermes_user_bus
+  ansible.builtin.getent:
+    database: passwd
+    key: hermes
+
+- name: 'hermesユーザのlingerを有効化する'
+  tags: hermes_user_bus
+  become: true
+  ansible.builtin.command:
+    argv:
+      - loginctl
+      - enable-linger
+      - hermes
+    creates: '/var/lib/systemd/linger/hermes'
+
+- name: 'hermesユーザのsystemd managerを起動する'
+  tags: hermes_user_bus
+  become: true
+  ansible.builtin.systemd_service:
+    name: 'user@{{ ansible_facts["getent_passwd"]["hermes"][1] }}.service'
+    state: started
+
 - name: 'hermesユーザのSSH接続設定を配布する'
   tags: hermes_ssh_config
   block:

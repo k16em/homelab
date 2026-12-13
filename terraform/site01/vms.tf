@@ -13,7 +13,7 @@ locals {
     k8s-wk02       = { vmid = 352, tags = "k8s", cpu = 4, mem = 8192, public_v4_addr = "192.168.30.82/24", private_v4_addr = "192.168.20.82/24" }
     k8s-wk03       = { vmid = 353, tags = "k8s", cpu = 4, mem = 8192, public_v4_addr = "192.168.30.83/24", private_v4_addr = "192.168.20.83/24" }
     k8s-nfs01      = { vmid = 311, tags = "k8s", cpu = 2, mem = 2048, disk_size = "128G", private_v4_addr = "192.168.20.51/24", ipv4_gateway = "192.168.20.1", ipv4_dns = "192.168.20.1" }
-    openchamber01  = { vmid = 601, tags = "tk;pv", cpu = 4, mem = 8192, disk_size = "256G", private_v4_addr = "192.168.20.61/24", ipv4_gateway = "192.168.20.1", ipv4_dns = "192.168.20.1", boot = "order=scsi0;ide2" }
+    openchamber-cyan = { vmid = 601, tags = "tk;pv", cpu = 4, mem = 8192, disk_size = "64G", private_v4_addr = "192.168.20.61/24", ipv4_gateway = "192.168.20.1", ipv4_dns = "192.168.20.1", boot = "order=scsi0;ide2" }
     hermes-cyan    = { vmid = 602, tags = "llm;pv;tk", cpu = 4, mem = 8192, disk_size = "64G", private_v4_addr = "192.168.20.62/24", ipv4_gateway = "192.168.20.1", ipv4_dns = "192.168.20.1" }
     hermes-magenta = { vmid = 603, tags = "llm;pv;tk", cpu = 4, mem = 8192, disk_size = "64G", private_v4_addr = "192.168.20.63/24", ipv4_gateway = "192.168.20.1", ipv4_dns = "192.168.20.1" }
   }

@@ -68,7 +68,7 @@ llm_backend_llama_swap_default_env:
 
 gufo_models: []
 llm_backend_gufo_repo: https://github.com/gufo-org/gufo
-llm_backend_gufo_version: v0.40.0
+llm_backend_gufo_version: v0.42.0
 llm_backend_gufo_dir: /opt/gufo
 llm_backend_gufo_prefix: /opt/gufo/install
 llm_backend_gufo_build_jobs: 4

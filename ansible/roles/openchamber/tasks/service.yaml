@@ -50,7 +50,7 @@
     mode: '0644'
   notify: 'OpenChamberを再起動する'
 
-- name: 'OpenChamberのuser serviceを有効化して起動する'
+- name: 'OpenChamberのuser serviceを有効化して再起動する'
   become: true
   become_user: '{{ openchamber_user }}'
   environment:
@@ -61,4 +61,4 @@
     scope: user
     daemon_reload: true
     enabled: true
-    state: started
+    state: restarted

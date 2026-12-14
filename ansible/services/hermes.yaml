@@ -13,3 +13,5 @@
       tags: docker_host
     - role: hermes
       tags: hermes
+    - role: tailscale
+      tags: tailscale

@@ -33,5 +33,5 @@ opencode_models:
       output: 8192
     compatibility:
       reasoningField: reasoning_content
-opencode_default_model_name: Qwen3.8-Flash-Next-Gufo-Q4-thinking
+opencode_default_model_name: Qwen4-35B-A3B-Gufo-Q8-thinking
 opencode_default_model: '{{ opencode_provider_id }}/{{ opencode_default_model_name }}'

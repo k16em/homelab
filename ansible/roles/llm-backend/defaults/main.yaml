@@ -35,7 +35,8 @@ llm_backend_package_manifest:
     - python311
 
 llm_backend_llama_swap_bin: /usr/local/bin/llama-server-strix-llama
-llm_backend_llama_swap_models_dir: /var/lib/models
+llm_backend_models_dir: /var/lib/models
+llm_backend_llama_swap_models_dir: '{{ llm_backend_models_dir }}/llm'
 llm_backend_llama_swap_config_dir: /etc/llama-swap
 llm_backend_llama_swap_listen_port: 12434
 llm_backend_llama_swap_health_check_timeout: 300

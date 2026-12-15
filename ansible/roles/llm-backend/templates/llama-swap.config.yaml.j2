@@ -30,16 +30,16 @@ models:
     ttl: {{ model.ttl | default(llm_backend_llama_swap_default_ttl) }}
 
 {% endfor %}
-{% set persistent_models = llama_swap_models | selectattr('persistent', 'defined') | selectattr('persistent') | list %}
-{% if persistent_models %}
+{% set grouped_models = (llama_swap_models + gufo_models) | selectattr('group', 'defined') | list %}
+{% if grouped_models %}
 
 groups:
-  persistent:
+{% for group, models in grouped_models | groupby('group') %}
+  {{ group }}:
     swap: false
-    exclusive: false
-    persistent: true
     members:
-{% for model in persistent_models %}
+{% for model in models %}
       - "{{ model.name }}"
+{% endfor %}
 {% endfor %}
 {% endif %}

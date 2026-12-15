@@ -1,0 +1,56 @@
+---
+- name: 'Irodori-TTSに必要なパッケージを追加する'
+  become: true
+  community.general.pacman:
+    name: '{{ irodori_tts_packages }}'
+    state: installed
+  register: irodori_packages
+
+- name: 'Irodori-TTSの実行用グループを作成する'
+  become: true
+  ansible.builtin.group:
+    name: '{{ irodori_tts_group }}'
+    system: true
+    state: present
+
+- name: 'Irodori-TTSの実行用ユーザーを作成する'
+  become: true
+  ansible.builtin.user:
+    name: '{{ irodori_tts_user }}'
+    group: '{{ irodori_tts_group }}'
+    groups: '{{ [irodori_tts_models_group] + irodori_tts_gpu_groups }}'
+    append: true
+    system: true
+    home: '{{ irodori_tts_state_dir }}'
+    create_home: false
+    shell: /usr/bin/nologin
+    state: present
+  register: irodori_user
+
+- name: 'Irodori-TTSのモデル保存先を作成する'
+  become: true
+  ansible.builtin.file:
+    path: '{{ irodori_tts_models_dir }}'
+    state: directory
+    owner: '{{ irodori_tts_user }}'
+    group: '{{ irodori_tts_group }}'
+    mode: '0750'
+
+- name: 'GradioとOpenAI互換APIを構成する'
+  ansible.builtin.include_tasks: service.yaml
+  loop:
+    - name: irodori-tts
+      dir: '{{ irodori_tts_dir }}'
+      repo: '{{ irodori_tts_repo }}'
+      version: '{{ irodori_tts_version }}'
+      port: '{{ irodori_tts_listen_port }}'
+      health: /
+    - name: irodori-tts-server
+      dir: '{{ irodori_tts_server_dir }}'
+      repo: '{{ irodori_tts_server_repo }}'
+      version: '{{ irodori_tts_server_version }}'
+      port: '{{ irodori_tts_server_port }}'
+      health: /health
+  loop_control:
+    loop_var: irodori_service
+    label: '{{ irodori_service.name }}'

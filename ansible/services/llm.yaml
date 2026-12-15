@@ -17,3 +17,5 @@
       tags: llm_backend
     - role: whisper
       tags: whisper
+    - role: irodori-tts
+      tags: irodori_tts

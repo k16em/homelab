@@ -1,0 +1,21 @@
+---
+irodori_tts_packages:
+  - uv
+  - ffmpeg4.4
+irodori_tts_user: tts
+irodori_tts_group: tts
+irodori_tts_models_group: llm
+irodori_tts_models_dir: /var/lib/models/tts
+irodori_tts_gpu_groups:
+  - render
+  - video
+irodori_tts_dir: /opt/irodori-tts
+irodori_tts_state_dir: /var/lib/irodori-tts
+irodori_tts_repo: https://github.com/Aratako/Irodori-TTS.git
+irodori_tts_version: 11323a100b0cef526a836c9af6c6a058b677e3b8
+irodori_tts_listen_address: '{{ ansible_facts.default_ipv4.address }}'
+irodori_tts_listen_port: 7860
+irodori_tts_server_dir: /opt/irodori-tts-server
+irodori_tts_server_repo: https://github.com/Aratako/Irodori-TTS-Server.git
+irodori_tts_server_version: 274f55f8db3b127b902387a76999efd7006f9f0d
+irodori_tts_server_port: 8088

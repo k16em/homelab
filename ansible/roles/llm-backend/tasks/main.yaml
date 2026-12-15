@@ -21,11 +21,14 @@
   tags: llama_swap_service
   become: true
   ansible.builtin.file:
-    path: '{{ llm_backend_llama_swap_models_dir }}'
+    path: '{{ item }}'
     state: directory
     owner: root
     group: llm
     mode: '2750'
+  loop:
+    - '{{ llm_backend_models_dir }}'
+    - '{{ llm_backend_llama_swap_models_dir }}'
 
 - name: 'llama.cppのビルドに関わるROCmのバージョンを取得する'
   tags: llama_cpp_build

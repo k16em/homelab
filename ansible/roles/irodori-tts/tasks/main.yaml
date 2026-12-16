@@ -36,21 +36,51 @@
     group: '{{ irodori_tts_group }}'
     mode: '0750'
 
-- name: 'GradioとOpenAI互換APIを構成する'
-  ansible.builtin.include_tasks: service.yaml
-  loop:
-    - name: irodori-tts
-      dir: '{{ irodori_tts_dir }}'
-      repo: '{{ irodori_tts_repo }}'
-      version: '{{ irodori_tts_version }}'
-      port: '{{ irodori_tts_listen_port }}'
-      health: /
-    - name: irodori-tts-server
-      dir: '{{ irodori_tts_server_dir }}'
-      repo: '{{ irodori_tts_server_repo }}'
-      version: '{{ irodori_tts_server_version }}'
-      port: '{{ irodori_tts_server_port }}'
-      health: /health
-  loop_control:
-    loop_var: irodori_service
-    label: '{{ irodori_service.name }}'
+- name: 'irodori-tts-serverのソースを取得する'
+  become: true
+  ansible.builtin.git:
+    repo: '{{ irodori_tts_server_repo }}'
+    dest: '{{ irodori_tts_server_dir }}'
+    version: '{{ irodori_tts_server_version }}'
+  register: irodori_source
+
+- name: 'irodori-tts-serverのROCm用仮想環境を同期する'
+  become: true
+  ansible.builtin.command:
+    cmd: /usr/bin/uv sync --locked --extra rocm --python 3.12 --managed-python --no-progress
+    chdir: '{{ irodori_tts_server_dir }}'
+  environment:
+    UV_PYTHON_INSTALL_DIR: '{{ irodori_tts_server_dir }}/.python'
+  register: irodori_tts_sync
+  changed_when: irodori_tts_sync.stderr is search('(?m)^(Installed|Uninstalled|Creating virtual environment)')
+
+- name: 'irodori-tts-serverのサービスユニットを配置する'
+  become: true
+  ansible.builtin.template:
+    src: irodori-tts-server.service.j2
+    dest: /etc/systemd/system/irodori-tts-server.service
+    owner: root
+    group: root
+    mode: '0644'
+  register: irodori_unit
+
+- name: 'irodori-tts-serverを有効化して変更を反映する'
+  become: true
+  ansible.builtin.systemd:
+    name: irodori-tts-server
+    enabled: true
+    daemon_reload: '{{ irodori_unit.changed }}'
+    state: >-
+      {{ 'restarted' if irodori_packages.changed or irodori_user.changed or
+         irodori_source.changed or irodori_tts_sync.changed or irodori_unit.changed
+         else 'started' }}
+
+- name: 'irodori-tts-serverが応答することを確認する'
+  ansible.builtin.uri:
+    url: 'http://{{ irodori_tts_listen_address }}:{{ irodori_tts_server_port }}/health'
+    use_proxy: false
+  register: irodori_tts_health
+  until: irodori_tts_health.status | default(0) == 200
+  retries: 30
+  delay: 2
+  when: not ansible_check_mode

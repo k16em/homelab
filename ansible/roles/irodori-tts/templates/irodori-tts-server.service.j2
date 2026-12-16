@@ -1,5 +1,5 @@
 [Unit]
-Description={{ 'Irodori-TTS Gradio' if irodori_service.name == 'irodori-tts' else 'Irodori-TTS OpenAI API' }}
+Description=Irodori-TTS OpenAI API
 Wants=network-online.target
 After=network-online.target
 
@@ -13,17 +13,12 @@ WorkingDirectory={{ irodori_tts_state_dir }}
 ReadWritePaths={{ irodori_tts_models_dir }}
 Environment=HF_HOME={{ irodori_tts_models_dir }}
 Environment=LD_PRELOAD=/opt/rocm/lib/libhsa-runtime64.so.1
-{% if irodori_service.name == 'irodori-tts' %}
-Environment=GRADIO_ANALYTICS_ENABLED=False
-ExecStart={{ irodori_service.dir }}/.venv/bin/python {{ irodori_service.dir }}/gradio_app.py --server-name {{ irodori_tts_listen_address }} --server-port {{ irodori_service.port }}
-{% else %}
 Environment=IRODORI_MODEL_DEVICE=cuda
 Environment=IRODORI_MODEL_PRECISION=fp32
 Environment=IRODORI_CODEC_DEVICE=cpu
 Environment=IRODORI_CODEC_PRECISION=fp32
 Environment=IRODORI_VOICES_DIR={{ irodori_tts_state_dir }}/voices
-ExecStart={{ irodori_service.dir }}/.venv/bin/python -m irodori_openai_tts --host {{ irodori_tts_listen_address }} --port {{ irodori_service.port }}
-{% endif %}
+ExecStart={{ irodori_tts_server_dir }}/.venv/bin/python -m irodori_openai_tts --host {{ irodori_tts_listen_address }} --port {{ irodori_tts_server_port }}
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=true

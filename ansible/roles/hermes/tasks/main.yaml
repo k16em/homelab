@@ -1,5 +1,6 @@
 ---
 - name: '必要なパッケージを追加する'
+  tags: hermes_packages
   become: true
   community.general.pacman:
     name: '{{ hermes_package_manifest.repository }}'

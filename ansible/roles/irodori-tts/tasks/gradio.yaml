@@ -1,0 +1,44 @@
+---
+- name: 'Gradioのソースを取得する'
+  become: true
+  ansible.builtin.git:
+    repo: '{{ irodori_tts_gradio_repo }}'
+    dest: '{{ irodori_tts_gradio_dir }}'
+    version: '{{ irodori_tts_gradio_version }}'
+
+- name: 'GradioのROCm用仮想環境を同期する'
+  become: true
+  ansible.builtin.command:
+    cmd: /usr/bin/uv sync --locked --extra rocm --python 3.12 --managed-python --no-progress
+    chdir: '{{ irodori_tts_gradio_dir }}'
+  environment:
+    UV_PYTHON_INSTALL_DIR: '{{ irodori_tts_gradio_dir }}/.python'
+  register: irodori_tts_gradio_sync
+  changed_when: irodori_tts_gradio_sync.stderr is search('(?m)^(Installed|Uninstalled|Creating virtual environment)')
+  when: not ansible_check_mode
+
+- name: 'Gradioのエントリーポイントを配置する'
+  become: true
+  ansible.builtin.copy:
+    src: gradio_pdd.py
+    dest: '{{ irodori_tts_gradio_dir }}/gradio_pdd.py'
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: 'Gradioのサービスユニットを配置する'
+  become: true
+  ansible.builtin.template:
+    src: irodori-tts-gradio.service.j2
+    dest: /etc/systemd/system/irodori-tts.service
+    owner: root
+    group: root
+    mode: '0644'
+  register: irodori_tts_gradio_unit
+
+- name: 'Gradioの自動起動を無効にする'
+  become: true
+  ansible.builtin.systemd:
+    name: irodori-tts
+    enabled: false
+    daemon_reload: '{{ irodori_tts_gradio_unit.changed }}'

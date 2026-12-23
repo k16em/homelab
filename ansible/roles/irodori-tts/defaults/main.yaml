@@ -15,3 +15,9 @@ irodori_tts_server_dir: /opt/irodori-tts-server
 irodori_tts_server_repo: https://github.com/Aratako/Irodori-TTS-Server.git
 irodori_tts_server_version: 274f55f8db3b127b902387a76999efd7006f9f0d
 irodori_tts_server_port: 8088
+irodori_tts_gradio_dir: /opt/irodori-tts-pdd
+irodori_tts_gradio_repo: https://github.com/Aratako/Irodori-TTS.git
+irodori_tts_gradio_version: 671c62b078acc6477662488d12da8e5814029e45
+irodori_tts_gradio_port: 7860
+irodori_tts_gradio_checkpoint: '{{ irodori_tts_models_dir }}/hub/models--Aratako--Irodori-TTS-v5-Small/snapshots/041d283300abd513046421c706165700e0b2c1dd/model.safetensors'
+irodori_tts_gradio_decoder_dir: '{{ irodori_tts_models_dir }}/Semantic-DACVAE-Japanese-32dim-Distilled-Decoder/w384-48k'

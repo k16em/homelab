@@ -69,8 +69,14 @@ llm_backend_llama_swap_default_env:
 
 gufo_models: []
 llm_backend_gufo_repo: https://github.com/gufo-org/gufo
-llm_backend_gufo_version: v0.42.0
+llm_backend_gufo_version: v0.44.0
 llm_backend_gufo_dir: /opt/gufo
+llm_backend_gufo_gemma4_repo: https://github.com/franzmoca/gemma4-gufo-extension
+llm_backend_gufo_gemma4_version: v0.3.0
+llm_backend_gufo_gemma4_dir: '{{ llm_backend_gufo_dir }}/gemma4-gufo-extension'
+llm_backend_gufo_muse_glimmer_repo: https://github.com/franzmoca/muse-glimmer-gufo-extension
+llm_backend_gufo_muse_glimmer_version: v0.1.1
+llm_backend_gufo_muse_glimmer_dir: '{{ llm_backend_gufo_dir }}/muse-glimmer-gufo-extension'
 llm_backend_gufo_prefix: /opt/gufo/install
 llm_backend_gufo_build_jobs: 4
 llm_backend_gufo_build_timeout: 7200
@@ -107,6 +113,7 @@ llm_backend_gufo_stamp_packages:
   - rocwmma
 llm_backend_gufo_cmake_args:
   - '-DGUFO_RELEASE_VERSION={{ llm_backend_gufo_version }}'
+  - '-DGUFO_EXTENSION_DIRS={{ llm_backend_gufo_gemma4_dir }};{{ llm_backend_gufo_muse_glimmer_dir }}'
   - -DCMAKE_C_COMPILER=/usr/bin/gcc-15
   - -DCMAKE_CXX_COMPILER=/usr/bin/g++-15
   - -DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++

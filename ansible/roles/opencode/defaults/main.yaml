@@ -19,6 +19,9 @@ opencode_model_capabilities:
   output:
     - text
 opencode_models:
+  NemoChonk-Nano-95B-A7B:
+    name: NemoChonk-Nano-95B-A7B
+    capabilities: '{{ opencode_model_capabilities }}'
   Qwen3.8-Flash-Next-Gufo-Q4-thinking:
     name: Qwen3.8-Flash-Next-Q4
     capabilities: '{{ opencode_model_capabilities }}'
@@ -33,5 +36,5 @@ opencode_models:
       output: 8192
     compatibility:
       reasoningField: reasoning_content
-opencode_default_model_name: Qwen4-35B-A3B-Gufo-Q8-thinking
+opencode_default_model_name: NemoChonk-Nano-95B-A7B
 opencode_default_model: '{{ opencode_provider_id }}/{{ opencode_default_model_name }}'

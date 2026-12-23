@@ -61,6 +61,7 @@
   tags:
     - opencode
     - opencode_config
+    - opencode_model_config
   become: true
   ansible.builtin.template:
     src: opencode.jsonc.j2

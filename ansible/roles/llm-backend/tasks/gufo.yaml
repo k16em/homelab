@@ -22,6 +22,22 @@
     version: '{{ llm_backend_gufo_version }}'
   register: gufo_source
 
+- name: 'GufoのGemma 4 extensionのソースを取得する'
+  become: true
+  ansible.builtin.git:
+    repo: '{{ llm_backend_gufo_gemma4_repo }}'
+    dest: '{{ llm_backend_gufo_gemma4_dir }}'
+    version: '{{ llm_backend_gufo_gemma4_version }}'
+  register: gufo_gemma4_source
+
+- name: 'GufoのMuse Glimmer extensionのソースを取得する'
+  become: true
+  ansible.builtin.git:
+    repo: '{{ llm_backend_gufo_muse_glimmer_repo }}'
+    dest: '{{ llm_backend_gufo_muse_glimmer_dir }}'
+    version: '{{ llm_backend_gufo_muse_glimmer_version }}'
+  register: gufo_muse_glimmer_source
+
 - name: 'Gufoのtoolchainバージョンを取得する'
   ansible.builtin.command:
     argv: '{{ ["pacman", "-Q"] + llm_backend_gufo_stamp_packages }}'
@@ -31,7 +47,13 @@
 
 - name: 'Gufoの期待するbuild構成を組み立てる'
   ansible.builtin.set_fact:
-    gufo_expected_stamp: "{{ {'revision': gufo_source.after, 'args': llm_backend_gufo_cmake_args, 'prefix': llm_backend_gufo_prefix, 'packages': gufo_packages.stdout_lines} | to_nice_json }}"
+    gufo_expected_stamp: >-
+      {{ {'revision': gufo_source.after,
+          'gemma4_revision': gufo_gemma4_source.after,
+          'muse_glimmer_revision': gufo_muse_glimmer_source.after,
+          'args': llm_backend_gufo_cmake_args,
+          'prefix': llm_backend_gufo_prefix,
+          'packages': gufo_packages.stdout_lines} | to_nice_json }}
 
 - name: 'Gufoのbuild構成を読む'
   become: true

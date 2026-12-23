@@ -1,0 +1,28 @@
+[Unit]
+Description=Irodori-TTS Gradio
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User={{ irodori_tts_user }}
+Group={{ irodori_tts_group }}
+StateDirectory={{ irodori_tts_state_dir | basename }}
+StateDirectoryMode=0750
+WorkingDirectory={{ irodori_tts_state_dir }}
+ReadWritePaths={{ irodori_tts_models_dir }}
+Environment=HF_HOME={{ irodori_tts_models_dir }}
+Environment=LD_PRELOAD=/opt/rocm/lib/libhsa-runtime64.so.1
+Environment=GRADIO_ANALYTICS_ENABLED=False
+Environment=IRODORI_DISTILLED_DECODER_DIR={{ irodori_tts_gradio_decoder_dir }}
+ExecStart={{ irodori_tts_gradio_dir }}/.venv/bin/python {{ irodori_tts_gradio_dir }}/gradio_pdd.py --server-name {{ irodori_tts_listen_address }} --server-port {{ irodori_tts_gradio_port }} --checkpoint {{ irodori_tts_gradio_checkpoint }}
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

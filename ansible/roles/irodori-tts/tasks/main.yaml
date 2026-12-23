@@ -1,5 +1,6 @@
 ---
 - name: 'Irodori-TTSに必要なパッケージを追加する'
+  tags: irodori_tts_gradio
   become: true
   community.general.pacman:
     name: '{{ irodori_tts_packages }}'
@@ -7,6 +8,7 @@
   register: irodori_packages
 
 - name: 'Irodori-TTSの実行用グループを作成する'
+  tags: irodori_tts_gradio
   become: true
   ansible.builtin.group:
     name: '{{ irodori_tts_group }}'
@@ -14,6 +16,7 @@
     state: present
 
 - name: 'Irodori-TTSの実行用ユーザーを作成する'
+  tags: irodori_tts_gradio
   become: true
   ansible.builtin.user:
     name: '{{ irodori_tts_user }}'
@@ -28,6 +31,7 @@
   register: irodori_user
 
 - name: 'Irodori-TTSのモデル保存先を作成する'
+  tags: irodori_tts_gradio
   become: true
   ansible.builtin.file:
     path: '{{ irodori_tts_models_dir }}'
@@ -84,3 +88,7 @@
   retries: 30
   delay: 2
   when: not ansible_check_mode
+
+- name: 'Irodori-TTS Gradioを構成する'
+  ansible.builtin.import_tasks: gradio.yaml
+  tags: irodori_tts_gradio
